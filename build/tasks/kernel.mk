@@ -460,6 +460,9 @@ KERNEL_MODULES_PARTITION_FILE_LIST := $(vendorimage_intermediates)/file_list.txt
 else # No vendor partition
 KERNEL_MODULES_PARTITION_FILE_LIST := $(systemimage_intermediates)/file_list.txt
 KERNEL_MODULES_PARTITION_PATH := $(patsubst $(TARGET_OUT)/%,%,$(TARGET_OUT_VENDOR))/
+# The modules are added to the file list of the system image by the kernel
+# build: the image must not be made before it
+$(BUILT_SYSTEMIMAGE): $(TARGET_PREBUILT_INT_KERNEL)
 endif # BUILDING_VENDOR_IMAGE
 $(INSTALLED_VENDORIMAGE_TARGET): $(TARGET_PREBUILT_INT_KERNEL)
 endif
